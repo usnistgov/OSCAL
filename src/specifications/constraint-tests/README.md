@@ -7,13 +7,10 @@ with exactly the constraint ids listed for them in `expected.json`.
 The current set covers the reference constraints added for usnistgov/OSCAL#2296:
 
 - `assessment-results/`: a finding or risk must reference an observation that exists, a finding must
-  reference a risk that exists, observation and risk UUIDs must be unique, and a risk log entry must
-  reference a response defined in the same risk. The risk log check is defined on the shared `risk`
-  assembly, so it also applies to risks in a POA&M.
-
-Five of the `invalid-*` cases (missing observation or risk, duplicate observation or risk UUID) test the
-`assessment-results` root constraints proposed in usnistgov/OSCAL#2298. Without those constraints they
-report no findings, so run them on a branch that includes both.
+  reference a risk that exists, observation and risk UUIDs must be unique, response UUIDs must be
+  unique within a risk, and a risk log entry must reference a response defined in the same risk. The
+  response and risk log checks are defined on the shared `risk` assembly, so they also apply to risks
+  in a POA&M.
 
 ## Running
 

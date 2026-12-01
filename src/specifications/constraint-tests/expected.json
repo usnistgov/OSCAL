@@ -18,5 +18,8 @@
   ],
   "assessment-results/invalid-risk-log-missing-response.json": [
     "oscal-risk-log-related-response-defined"
+  ],
+  "assessment-results/invalid-duplicate-response-uuid.json": [
+    "oscal-unique-risk-response"
   ]
 }
