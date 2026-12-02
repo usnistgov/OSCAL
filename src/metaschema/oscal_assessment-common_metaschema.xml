@@ -1972,7 +1972,10 @@
          <allowed-values id="oscal-assesment-part-objective-name" target=".[@name='objective']/prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal')]/@name">
             <enum value="method">The assessment method to use. This typically appears on parts with the name "objective".</enum>
          </allowed-values>
-         <has-cardinality id="oscal-assesment-part-objective-cardinality" target=".[@name='objective']/prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='method']" min-occurs="1"/>
+         <expect id="oscal-assesment-part-objective-cardinality" target=".[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='objective']" test="prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='method']">
+            <description>An OSCAL <code>objective</code> part must have at least one OSCAL <code>method</code> property.</description>
+            <message>An objective part must have at least one method property.</message>
+         </expect>
          <allowed-values id="oscal-assesment-part-objective-method-value" target=".[@name='objective']/prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='method']/@value">
             <enum value="INTERVIEW">The process of holding discussions with individuals or groups of individuals within an organization to once again, facilitate assessor understanding, achieve clarification, or obtain evidence.</enum>
             <enum value="EXAMINE">The process of reviewing, inspecting, observing, studying, or analyzing one or more assessment objects (i.e., specifications, mechanisms, or activities).</enum>
