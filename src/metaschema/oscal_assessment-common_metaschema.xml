@@ -1351,7 +1351,7 @@
                <p>Since multiple <code>response</code> entries can be provided, each response must have a unique <code>uuid</code>.</p>
             </remarks>
          </is-unique>
-         <expect id="oscal-risk-log-related-response-defined" target="risk-log/entry/related-response" test="@response-uuid = ../../../response/@uuid">
+         <expect id="oscal-risk-log-related-response-defined" target="risk-log/entry/related-response" test="(@response-uuid || '') = ../../../response/@uuid">
             <message>The related response '{ @response-uuid }' must reference a response defined in the same risk.</message>
          </expect>
       </constraint>
