@@ -85,9 +85,19 @@
                               <p>Used for <code>service</code> components to define the protocols supported by the service.</p>
                         </remarks>
                   </assembly>
+                  <!-- NEW: a system-component may incorporate other system-components; with type="capability" this expresses an implemented capability's composition and it nests. -->
+                  <assembly ref="incorporates-component" max-occurs="unbounded">
+                        <group-as name="incorporates-components" in-json="ARRAY"/>
+                  </assembly>
                   <field ref="remarks" in-xml="WITH_WRAPPER"/>
             </model>
             <constraint>
+                  <is-unique id="oscal-unique-system-component-incorporates-component" target="incorporates-component">
+                        <key-field target="@component-uuid"/>
+                        <remarks>
+                              <p>A given <code>component</code> must not be incorporated more than once within the same component.</p>
+                        </remarks>
+                  </is-unique>
                   <allowed-values id="oscal-component-prop-name-values" target="prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal')]/@name">
                         <!-- names related to inherited component -->
                         <enum value="implementation-point">Relative placement of component ('internal' or 'external') to the system.</enum>
@@ -232,6 +242,22 @@
          <p>Capabilities are expressed by combining one or more components.</p>-->
                   <p>When defining a <code>service</code> component where are relationship to other components is known, one or more <code>link</code> entries with rel values of provided-by and used-by can be used to link to the specific component identifier(s) that provide and use the service respectively.</p>
             </remarks>
+      </define-assembly>
+
+      <!-- MOVED HERE from oscal_component_metaschema.xml so both system-component (SSP) and defined-component (cDef) can reference it. -->
+      <define-assembly name="incorporates-component">
+            <formal-name>Incorporates Component</formal-name>
+            <description>A component incorporated by (i.e., a member of) the containing component or capability.</description>
+            <define-flag required="yes" name="component-uuid" as-type="uuid">
+                  <formal-name>Component Reference</formal-name>
+                  <description>A <a href="https://pages.nist.gov/OSCAL/concepts/identifier-use/#machine-oriented">machine-oriented</a> identifier reference to the <code>component</code> incorporated as a member. A capability is a <code>component</code> with <code>type="capability"</code>, so this may reference a <code>type="capability"</code> component, allowing composition to nest.</description>
+            </define-flag>
+            <model>
+                  <define-field name="description" as-type="markup-multiline" min-occurs="1" in-xml="WITH_WRAPPER">
+                        <formal-name>Component Description</formal-name>
+                        <description>A description of the incorporated component, including information about its function.</description>
+                  </define-field>
+            </model>
       </define-assembly>
 
       <define-flag name="system-component-type" as-type="string">

@@ -51,8 +51,12 @@
         <use-name>component</use-name>
         <group-as name="components" in-json="ARRAY"/>
       </assembly>
+      <!-- DEPRECATED: the standalone capabilities assembly is deprecated in favor of a component with type="capability" that uses incorporates-components. Retained for backward compatibility until removal in a future major version. -->
       <assembly ref="capability" max-occurs="unbounded">
         <group-as name="capabilities" in-json="ARRAY"/>
+        <remarks>
+          <p><strong>(deprecated)</strong> Use a <code>component</code> with <code>type="capability"</code> and its <code>incorporates-components</code> instead. The standalone <code>capabilities</code> assembly is deprecated and is scheduled for removal in a future major version.</p>
+        </remarks>
       </assembly>
       <assembly ref="back-matter"/>
     </model>
@@ -141,6 +145,10 @@
       <assembly ref="control-implementation" max-occurs="unbounded">
         <group-as name="control-implementations" in-json="ARRAY"/>
       </assembly>
+      <!-- NEW: a component may incorporate other components; with type="capability" this expresses capability composition, and it nests because members are themselves components. -->
+      <assembly ref="incorporates-component" max-occurs="unbounded">
+        <group-as name="incorporates-components" in-json="ARRAY"/>
+      </assembly>
       <!--
          <assembly ref="configuration" max-occurs="unbounded">
            <group-as name="configurations" in-json="BY_KEY" />
@@ -152,6 +160,12 @@
       <field ref="remarks" in-xml="WITH_WRAPPER"/>
     </model>
     <constraint>
+      <is-unique id="oscal-unique-defined-component-incorporates-component" target="incorporates-component">
+        <key-field target="@component-uuid"/>
+        <remarks>
+          <p>A given <code>component</code> must not be incorporated more than once within the same component.</p>
+        </remarks>
+      </is-unique>
       <allowed-values id="oscal-component-prop-name" target="prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal')]/@name">
         <!-- ========================================================================================================== -->
         <!-- = Changes to the following values need to be synced with component in the SSP and component metaschemas. = -->
@@ -267,9 +281,9 @@
     </constraint>
   </define-flag>
 
-  <define-assembly name="capability">
+  <define-assembly name="capability" deprecated="1.3.0">
     <formal-name>Capability</formal-name>
-    <description>A grouping of other components and/or capabilities.</description>
+    <description><strong>(deprecated)</strong> A grouping of other components and/or capabilities. This standalone assembly is deprecated; represent a capability as a <code>component</code> with <code>type="capability"</code> that uses <code>incorporates-components</code> to name its members. Scheduled for removal in a future major version.</description>
     <define-flag required="yes" name="uuid" as-type="uuid">
       <formal-name>Capability Identifier</formal-name>
       <!-- Identifier Declaration -->
@@ -313,22 +327,7 @@
       <!-- Feature Request: add constraint ensuring a capability's incorporates-component references //component-definition/component/@uuid in the same component definition instance or an imported instance-->
     </constraint>
   </define-assembly>
-  <define-assembly name="incorporates-component">
-    <formal-name>Incorporates Component</formal-name>
-    <!-- TODO: needs a description -->
-    <description>The collection of components comprising this capability.</description>
-    <define-flag required="yes" name="component-uuid" as-type="uuid">
-      <formal-name>Component Reference</formal-name>
-      <!-- Identifier Reference -->
-      <description>A <a href="https://pages.nist.gov/OSCAL/concepts/identifier-use/#machine-oriented">machine-oriented</a> identifier reference to a <code>component</code>.</description>
-    </define-flag>
-    <model>
-      <define-field name="description" as-type="markup-multiline" min-occurs="1" in-xml="WITH_WRAPPER">
-        <formal-name>Component Description</formal-name>
-        <description>A description of the component, including information about its function.</description>
-      </define-field>
-    </model>
-  </define-assembly>
+  <!-- MOVED: the incorporates-component assembly now lives in oscal_implementation-common_metaschema.xml so both defined-component (cDef) and system-component (SSP) can reference it. -->
 
   <define-assembly name="control-implementation" scope="local">
     <formal-name>Control Implementation Set</formal-name>
