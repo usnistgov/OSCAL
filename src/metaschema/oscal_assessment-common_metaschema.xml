@@ -1972,7 +1972,7 @@
          <allowed-values id="oscal-assesment-part-objective-name" target=".[@name='objective']/prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal')]/@name">
             <enum value="method">The assessment method to use. This typically appears on parts with the name "objective".</enum>
          </allowed-values>
-         <expect id="oscal-assesment-part-objective-cardinality" target=".[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='objective']" test="prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='method']">
+         <expect id="oscal-assesment-part-objective-has-method" target=".[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='objective']" test="prop[has-oscal-namespace('http://csrc.nist.gov/ns/oscal') and @name='method']">
             <description>An OSCAL <code>objective</code> part must have at least one OSCAL <code>method</code> property.</description>
             <message>An objective part must have at least one method property.</message>
          </expect>
