@@ -613,6 +613,9 @@
       <index-has-key id="oscal-system-implementation-component-depends-on-link-index" name="index-system-implementation-component-uuid" target="component/link[@rel='depends-on']">
         <key-field target="@href"/>
       </index-has-key>
+      <index-has-key id="oscal-system-implementation-inventory-item-implemented-component-index" name="index-system-implementation-component-uuid" target="inventory-item/implemented-component">
+        <key-field target="@component-uuid"/>
+      </index-has-key>
 
       <!-- References to components of @type="validation" -->
       <index id="oscal-system-implementation-component-validation-uuid-index" name="index-system-implementation-component-uuid-validation" target="component[@type='validation']">

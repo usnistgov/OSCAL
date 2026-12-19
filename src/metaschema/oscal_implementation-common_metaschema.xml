@@ -519,7 +519,6 @@
                               <field ref="remarks" in-xml="WITH_WRAPPER"/>
                         </model>
                         <constraint>
-                              <!-- TODO: constrain component-uuid references to components defined in the document. ((BJR): Was unsure how to do this.) -->
                               <!-- TODO: constrain link href values based on rel ((BJR): Was unsure of how to do this.) -->
 
                               <!-- TODO: constrain property values based on name (CHANGED (BJR): Done.) -->
