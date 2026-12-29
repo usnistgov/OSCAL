@@ -172,6 +172,10 @@
         <enum value="uses-network">This component uses the network provided by the identified network component.</enum>
       </allowed-values>
 
+      <index-has-key id="oscal-defined-component-baseline-template-index-back-matter-resource" name="index-back-matter-resource" target="link[@rel='baseline-template' and starts-with(@href,'#')]">
+        <key-field target="@href" pattern="#(.*)"/>
+      </index-has-key>
+
       <allowed-values id="oscal-component-role-id" target="responsible-role/@role-id|control-implementation/implemented-requirement/responsible-role/@role-id|control-implementation/implemented-requirement/statement/responsible-role/@role-id" allow-other="yes">
         <!-- ========================================================================================================== -->
         <!-- = Changes to the following values need to be synced with component in the SSP and component metaschemas. = -->

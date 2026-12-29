@@ -113,6 +113,13 @@
                         <enum value="imported-from">The hyperlink identifies a URI pointing to the <code>component</code> in a <code>component-definition</code> that originally defined the <code>component</code>.</enum>
                   </allowed-values>
 
+                  <index-has-key id="oscal-component-imported-from-index-back-matter-resource" name="index-back-matter-resource" target="link[@rel='imported-from' and starts-with(@href,'#')]">
+                        <key-field target="@href" pattern="#(.*)"/>
+                  </index-has-key>
+                  <index-has-key id="oscal-component-baseline-template-index-back-matter-resource" name="index-back-matter-resource" target="link[@rel='baseline-template' and starts-with(@href,'#')]">
+                        <key-field target="@href" pattern="#(.*)"/>
+                  </index-has-key>
+
                   <allowed-values id="oscal-component-responsible-role-id-values" target="responsible-role/@role-id" allow-other="yes">
                         <!-- ========================================================================================================== -->
                         <!-- = Changes to the following values need to be synced with component in the SSP and component metaschemas. = -->
@@ -578,6 +585,9 @@
                         <enum value="baseline-template">A reference to the baseline template used to configure the asset.</enum>
                   </allowed-values>
                   <!-- TODO: constrain link href values based on rel ((BJR): Was unsure how to do this.) -->
+                  <index-has-key id="oscal-inventory-item-baseline-template-index-back-matter-resource" name="index-back-matter-resource" target="link[@rel='baseline-template' and starts-with(@href,'#')]">
+                        <key-field target="@href" pattern="#(.*)"/>
+                  </index-has-key>
 
                   <allowed-values id="oscal-inventory-item-responsible-party-role-id-values" target="responsible-party/@role-id" allow-other="yes">
             &allowed-values-responsible-roles-operations;
